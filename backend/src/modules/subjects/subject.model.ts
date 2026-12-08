@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const topicSchema = new Schema(
   {
@@ -45,4 +52,5 @@ export type Subject = InferSchemaType<typeof subjectSchema>;
 export type SubjectDocument = HydratedDocument<Subject>;
 export type Topic = InferSchemaType<typeof topicSchema>;
 
-export const SubjectModel = models.Subject ?? model('Subject', subjectSchema);
+export const SubjectModel: Model<Subject> =
+  (models.Subject as Model<Subject> | undefined) ?? model<Subject>('Subject', subjectSchema);

@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const matchConfigSnapshotSchema = new Schema(
   {
@@ -80,4 +87,5 @@ matchSchema.index({ status: 1, createdAt: -1 });
 export type Match = InferSchemaType<typeof matchSchema>;
 export type MatchDocument = HydratedDocument<Match>;
 
-export const MatchModel = models.Match ?? model('Match', matchSchema);
+export const MatchModel: Model<Match> =
+  (models.Match as Model<Match> | undefined) ?? model<Match>('Match', matchSchema);

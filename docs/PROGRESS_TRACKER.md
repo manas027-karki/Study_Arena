@@ -2,8 +2,8 @@
 
 ## Current status
 
-**Active phase:** Phase 3 - MongoDB database design and integration (Phase 2 foundation verified)  
-**Implementation status:** React/Vite/Tailwind and Express/TypeScript foundations are verified locally (`npm run check` and `npm run build` pass). MongoDB connection wiring and initial environment validation are in place; core domain models and feature APIs are not implemented yet.
+**Active phase:** Phase 4 - Authentication and authorization (Phase 3 DB foundation in progress)  
+**Implementation status:** Foundations are verified locally (`npm run check` and `npm run build` pass). MongoDB connection wiring and core domain models are scaffolded. Initial auth endpoints (`register/login/me`) with validation, bcrypt hashing, JWT access tokens, and auth middleware are implemented with basic route tests; DB-backed integration tests and full auth hardening remain.
 
 ## Phase checklist
 
@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Finish Phase 3 by adding the remaining core Mongoose models (subjects/topics, questions, quizzes/templates as needed, rooms, matches, attempts, achievements), connection/index bootstrap strategy, and a minimal database health/readiness check. Then begin Phase 4 authentication (register/login/me) with JWT and bcrypt.
+Complete Phase 4 by adding full integration tests against an isolated test DB, refresh-token/session strategy (if needed), role guards, and password-reset/email-verification decisions. Then begin Phase 5 quiz/question management endpoints.

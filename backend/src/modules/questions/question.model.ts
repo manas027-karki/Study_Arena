@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const optionSchema = new Schema(
   {
@@ -62,4 +69,5 @@ questionSchema.pre('validate', function validateCorrectOption() {
 export type Question = InferSchemaType<typeof questionSchema>;
 export type QuestionDocument = HydratedDocument<Question>;
 
-export const QuestionModel = models.Question ?? model('Question', questionSchema);
+export const QuestionModel: Model<Question> =
+  (models.Question as Model<Question> | undefined) ?? model<Question>('Question', questionSchema);

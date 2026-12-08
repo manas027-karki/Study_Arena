@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const achievementSchema = new Schema(
   {
@@ -20,4 +27,6 @@ achievementSchema.index({ userId: 1, awardedAt: -1 });
 export type Achievement = InferSchemaType<typeof achievementSchema>;
 export type AchievementDocument = HydratedDocument<Achievement>;
 
-export const AchievementModel = models.Achievement ?? model('Achievement', achievementSchema);
+export const AchievementModel: Model<Achievement> =
+  (models.Achievement as Model<Achievement> | undefined) ??
+  model<Achievement>('Achievement', achievementSchema);

@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const roomMemberSchema = new Schema(
   {
@@ -69,4 +76,5 @@ roomSchema.index({ 'members.userId': 1, status: 1 });
 export type Room = InferSchemaType<typeof roomSchema>;
 export type RoomDocument = HydratedDocument<Room>;
 
-export const RoomModel = models.Room ?? model('Room', roomSchema);
+export const RoomModel: Model<Room> =
+  (models.Room as Model<Room> | undefined) ?? model<Room>('Room', roomSchema);

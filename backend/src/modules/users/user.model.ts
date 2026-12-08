@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const userPreferencesSchema = new Schema(
   {
@@ -62,4 +69,5 @@ userSchema.index({ role: 1, createdAt: -1 });
 export type User = InferSchemaType<typeof userSchema>;
 export type UserDocument = HydratedDocument<User>;
 
-export const UserModel = models.User ?? model('User', userSchema);
+export const UserModel: Model<User> =
+  (models.User as Model<User> | undefined) ?? model<User>('User', userSchema);

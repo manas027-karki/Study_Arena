@@ -1,4 +1,11 @@
-import { Schema, model, models, type HydratedDocument, type InferSchemaType } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  type HydratedDocument,
+  type InferSchemaType,
+  type Model,
+} from 'mongoose';
 
 const attemptSchema = new Schema(
   {
@@ -26,4 +33,5 @@ attemptSchema.index({ matchId: 1, questionPosition: 1 });
 export type Attempt = InferSchemaType<typeof attemptSchema>;
 export type AttemptDocument = HydratedDocument<Attempt>;
 
-export const AttemptModel = models.Attempt ?? model('Attempt', attemptSchema);
+export const AttemptModel: Model<Attempt> =
+  (models.Attempt as Model<Attempt> | undefined) ?? model<Attempt>('Attempt', attemptSchema);

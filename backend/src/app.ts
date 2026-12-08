@@ -3,6 +3,7 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 
 import { env, type Environment } from './config/env';
+import { authRouter } from './modules/auth/auth.routes';
 import { healthRouter } from './modules/health/health.routes';
 import { errorHandler, notFoundHandler } from './shared/http/error.middleware';
 
@@ -25,6 +26,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(express.json({ limit: '16kb' }));
 
   app.use('/api/v1/health', healthRouter);
+  app.use('/api/v1/auth', authRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
