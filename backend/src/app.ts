@@ -6,6 +6,7 @@ import { env, type Environment } from './config/env';
 import { authRouter } from './modules/auth/auth.routes';
 import { healthRouter } from './modules/health/health.routes';
 import { questionRouter } from './modules/questions/question.routes';
+import { roomRouter } from './modules/rooms/room.routes';
 import { subjectRouter } from './modules/subjects/subject.routes';
 import { errorHandler, notFoundHandler } from './shared/http/error.middleware';
 
@@ -31,6 +32,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/subjects', subjectRouter);
   app.use('/api/v1/questions', questionRouter);
+  app.use('/api/v1/rooms', roomRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

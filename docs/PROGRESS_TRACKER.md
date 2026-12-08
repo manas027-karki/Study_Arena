@@ -2,8 +2,8 @@
 
 ## Current status
 
-**Active phase:** Phase 5 - Quiz/question management foundations (Auth/DB foundations in place)  
-**Implementation status:** Foundations are verified locally (`npm run check` and `npm run build` pass). DB wiring/models are scaffolded. Auth (`register/login/me`, JWT, bcryptjs, role guard) and initial admin content APIs (`subjects`, `questions`) are implemented with basic route/authorization tests; DB-backed integration tests and full game/room flows remain.
+**Active phase:** Phase 6 - Real-time multiplayer foundations (Rooms + Socket.IO started)  
+**Implementation status:** Foundations are verified locally (`npm run check` and `npm run build` pass). DB wiring/models are scaffolded. Auth, subject/question admin APIs, basic room REST endpoints, and a Socket.IO server with JWT handshake + room join/leave presence are implemented; full authoritative game engine and DB-backed integration tests remain.
 
 ## Phase checklist
 
@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Add DB-backed integration tests (isolated MongoDB), complete subject/question CRUD + publish rules, then implement room/lobby APIs and Socket.IO game engine (Phase 6) with server-authoritative timing/scoring.
+Build out Phase 6 game engine: room ready/start flow, server-authoritative question timers/deadlines, answer submission/idempotency, scoring, leaderboard/events, and match/attempt persistence; add DB-backed integration tests.

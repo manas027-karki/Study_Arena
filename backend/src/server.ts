@@ -1,13 +1,19 @@
+import { createServer } from 'node:http';
+
 import { createApp } from './app';
 import { connectDatabase, disconnectDatabase } from './config/database';
 import { env } from './config/env';
+import { createSocketServer } from './realtime/socket';
 
 async function start(): Promise<void> {
   await connectDatabase();
   console.info('Connected to MongoDB.');
 
   const app = createApp();
-  const server = app.listen(env.port, () => {
+  const httpServer = createServer(app);
+  createSocketServer(httpServer);
+
+  const server = httpServer.listen(env.port, () => {
     console.info(`QuizArena API listening on port ${env.port}.`);
   });
 
