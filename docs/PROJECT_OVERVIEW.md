@@ -8,11 +8,11 @@ The portfolio value is deliberate: it combines a TypeScript full-stack applicati
 
 ## Primary users
 
-| User | Core need | Typical actions |
-| --- | --- | --- |
+| User           | Core need                                         | Typical actions                                       |
+| -------------- | ------------------------------------------------- | ----------------------------------------------------- |
 | Student/player | Practise and compare learning progress with peers | Register, join room, answer questions, review history |
-| Room host | Run a fair quiz session | Create room, configure quiz, start only when ready |
-| Administrator | Keep content accurate and safe | Create, review, update, deactivate questions |
+| Room host      | Run a fair quiz session                           | Create room, configure quiz, start only when ready    |
+| Administrator  | Keep content accurate and safe                    | Create, review, update, deactivate questions          |
 
 ## Product goals
 

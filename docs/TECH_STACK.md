@@ -2,17 +2,17 @@
 
 ## Chosen technologies
 
-| Concern | Choice | Rationale |
-| --- | --- | --- |
-| Frontend | React + TypeScript + Vite | Fast local development, typed UI code, mature ecosystem |
-| Styling | Tailwind CSS | Consistent utility-first responsive design without a large custom CSS surface |
-| Backend | Node.js + Express + TypeScript | Productive HTTP layer with shared TypeScript vocabulary |
-| Real time | Socket.IO | Rooms, acknowledgements, connection recovery primitives, fallback transport |
-| Database | MongoDB + Mongoose | Flexible document models suited to content and match snapshots |
-| Auth | JWT + bcrypt | Stateless access authentication and modern password hashing |
-| Future cache/state | Redis | Shared state, distributed rate limits, Pub/Sub, Socket.IO adapter |
-| Containers | Docker | Reproducible development and delivery environments |
-| Version control | Git + GitHub | Collaboration, review, CI, and portfolio visibility |
+| Concern            | Choice                         | Rationale                                                                     |
+| ------------------ | ------------------------------ | ----------------------------------------------------------------------------- |
+| Frontend           | React + TypeScript + Vite      | Fast local development, typed UI code, mature ecosystem                       |
+| Styling            | Tailwind CSS                   | Consistent utility-first responsive design without a large custom CSS surface |
+| Backend            | Node.js + Express + TypeScript | Productive HTTP layer with shared TypeScript vocabulary                       |
+| Real time          | Socket.IO                      | Rooms, acknowledgements, connection recovery primitives, fallback transport   |
+| Database           | MongoDB + Mongoose             | Flexible document models suited to content and match snapshots                |
+| Auth               | JWT + bcrypt                   | Stateless access authentication and modern password hashing                   |
+| Future cache/state | Redis                          | Shared state, distributed rate limits, Pub/Sub, Socket.IO adapter             |
+| Containers         | Docker                         | Reproducible development and delivery environments                            |
+| Version control    | Git + GitHub                   | Collaboration, review, CI, and portfolio visibility                           |
 
 ## Decision: modular monolith
 

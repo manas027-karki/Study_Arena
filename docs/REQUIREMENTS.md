@@ -41,17 +41,17 @@
 
 ## Advanced requirements (after MVP)
 
-| Area | Feature | Why it is deferred |
-| --- | --- | --- |
-| Game state | Redis-backed room state, pub/sub, distributed socket adapter | Needed for multi-instance scaling, not a single-node MVP |
-| Deployment | Docker images, Compose, CI/CD, managed MongoDB/Redis, monitoring | Infrastructure follows validated application behavior |
-| Learning | Achievements, streaks, XP, levels, badges | Requires stable match and analytics data |
-| Content | Question review/approval workflow, bulk import, media questions, tags | Adds moderator/product complexity |
-| Play | Public matchmaking, spectator mode, rematch, bot players | Requires stronger abuse controls and game operations |
-| Analytics | Trend charts, personalized recommendations, data exports | Depends on sufficient history and product validation |
-| Identity | Email verification, password reset, OAuth/social login, refresh-token rotation | Valuable security/UX extensions after core auth |
-| Accessibility | Expanded keyboard, screen-reader, reduced-motion audit | Planned throughout, completed against real UI |
-| Scale | Rate-limit store in Redis, horizontal workers, idempotency/event replay strategy | Required once more than one server instance is used |
+| Area          | Feature                                                                          | Why it is deferred                                       |
+| ------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Game state    | Redis-backed room state, pub/sub, distributed socket adapter                     | Needed for multi-instance scaling, not a single-node MVP |
+| Deployment    | Docker images, Compose, CI/CD, managed MongoDB/Redis, monitoring                 | Infrastructure follows validated application behavior    |
+| Learning      | Achievements, streaks, XP, levels, badges                                        | Requires stable match and analytics data                 |
+| Content       | Question review/approval workflow, bulk import, media questions, tags            | Adds moderator/product complexity                        |
+| Play          | Public matchmaking, spectator mode, rematch, bot players                         | Requires stronger abuse controls and game operations     |
+| Analytics     | Trend charts, personalized recommendations, data exports                         | Depends on sufficient history and product validation     |
+| Identity      | Email verification, password reset, OAuth/social login, refresh-token rotation   | Valuable security/UX extensions after core auth          |
+| Accessibility | Expanded keyboard, screen-reader, reduced-motion audit                           | Planned throughout, completed against real UI            |
+| Scale         | Rate-limit store in Redis, horizontal workers, idempotency/event replay strategy | Required once more than one server instance is used      |
 
 ## Acceptance boundaries
 

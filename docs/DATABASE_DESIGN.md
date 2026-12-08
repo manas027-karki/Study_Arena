@@ -28,17 +28,17 @@ erDiagram
 
 **Purpose:** account identity, authorization role, profile attributes, and bounded preferences.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| email | String | Required, normalized lower case, unique |
-| passwordHash | String | Required for password accounts; excluded from normal queries |
-| displayName | String | Required, 3 to 40 characters |
-| avatarUrl | String or null | Optional HTTPS URL |
-| role | Enum | STUDENT or ADMIN; defaults to STUDENT |
-| preferences | Embedded object | Bounded UI choices, such as sound and reduced motion |
-| lastLoginAt | Date or null | Audit and support signal |
-| createdAt, updatedAt | Date | Timestamps |
+| Field                | Type            | Notes                                                        |
+| -------------------- | --------------- | ------------------------------------------------------------ |
+| \_id                 | ObjectId        | Primary key                                                  |
+| email                | String          | Required, normalized lower case, unique                      |
+| passwordHash         | String          | Required for password accounts; excluded from normal queries |
+| displayName          | String          | Required, 3 to 40 characters                                 |
+| avatarUrl            | String or null  | Optional HTTPS URL                                           |
+| role                 | Enum            | STUDENT or ADMIN; defaults to STUDENT                        |
+| preferences          | Embedded object | Bounded UI choices, such as sound and reduced motion         |
+| lastLoginAt          | Date or null    | Audit and support signal                                     |
+| createdAt, updatedAt | Date            | Timestamps                                                   |
 
 **Relationships:** referenced by room hosts/members, match participants, attempts, question authors, and achievements.
 
@@ -65,16 +65,16 @@ erDiagram
 
 **Purpose:** maintained learning taxonomy. Topics are embedded because they are small, always scoped to one subject, and commonly loaded with their parent.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| name | String | Required, unique display name |
-| slug | String | Required, unique URL/filter key |
-| description | String | Optional bounded description |
-| topics | Embedded array | Each topic has stable _id, name, slug, isActive |
-| isActive | Boolean | Hides a subject without deleting history |
-| createdBy | ObjectId to Users | Administrator audit reference |
-| timestamps | Date | Standard timestamps |
+| Field       | Type              | Notes                                            |
+| ----------- | ----------------- | ------------------------------------------------ |
+| \_id        | ObjectId          | Primary key                                      |
+| name        | String            | Required, unique display name                    |
+| slug        | String            | Required, unique URL/filter key                  |
+| description | String            | Optional bounded description                     |
+| topics      | Embedded array    | Each topic has stable \_id, name, slug, isActive |
+| isActive    | Boolean           | Hides a subject without deleting history         |
+| createdBy   | ObjectId to Users | Administrator audit reference                    |
+| timestamps  | Date              | Standard timestamps                              |
 
 **Relationships:** questions and templates reference subject ID and topic IDs. Historical matches copy subject/topic names so taxonomy edits do not rewrite old results.
 
@@ -91,7 +91,12 @@ erDiagram
   "slug": "computer-networks",
   "description": "Fundamentals of networking and protocols",
   "topics": [
-    { "_id": "665a1d7a7727845c1bba2111", "name": "OSI Model", "slug": "osi-model", "isActive": true },
+    {
+      "_id": "665a1d7a7727845c1bba2111",
+      "name": "OSI Model",
+      "slug": "osi-model",
+      "isActive": true
+    },
     { "_id": "665a1d7a7727845c1bba2112", "name": "TCP/IP", "slug": "tcp-ip", "isActive": true }
   ],
   "isActive": true,
@@ -103,20 +108,20 @@ erDiagram
 
 **Purpose:** approved multiple-choice content. Answer keys are stored server-side and lifecycle metadata supports publication/deactivation.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| subjectId | ObjectId to Subjects | Required |
-| topicId | ObjectId | Required; must exist in that subject topics array |
-| prompt | String | Required question text |
-| options | Embedded array | Exactly 2 to 6 id/text options |
-| correctOptionId | String | Required; matches an option ID; never sent before round end |
-| explanation | String or null | Optional post-question feedback |
-| difficulty | Enum | EASY, MEDIUM, HARD |
-| status | Enum | DRAFT, PUBLISHED, ARCHIVED |
-| version | Number | Incremented on content/answer changes |
-| createdBy, updatedBy | ObjectId to Users | Admin audit references |
-| timestamps | Date | Standard timestamps |
+| Field                | Type                 | Notes                                                       |
+| -------------------- | -------------------- | ----------------------------------------------------------- |
+| \_id                 | ObjectId             | Primary key                                                 |
+| subjectId            | ObjectId to Subjects | Required                                                    |
+| topicId              | ObjectId             | Required; must exist in that subject topics array           |
+| prompt               | String               | Required question text                                      |
+| options              | Embedded array       | Exactly 2 to 6 id/text options                              |
+| correctOptionId      | String               | Required; matches an option ID; never sent before round end |
+| explanation          | String or null       | Optional post-question feedback                             |
+| difficulty           | Enum                 | EASY, MEDIUM, HARD                                          |
+| status               | Enum                 | DRAFT, PUBLISHED, ARCHIVED                                  |
+| version              | Number               | Incremented on content/answer changes                       |
+| createdBy, updatedBy | ObjectId to Users    | Admin audit references                                      |
+| timestamps           | Date                 | Standard timestamps                                         |
 
 **Relationships:** selected into templates/matches by reference; attempts preserve enough outcome information for history and analytics.
 
@@ -152,21 +157,21 @@ erDiagram
 
 **Purpose:** reusable host-selectable quiz templates. Templates store selection rules rather than a mutable permanent answer set. Each match captures the exact ordered questions at start.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| title | String | Required title |
-| description | String or null | Optional |
-| subjectId | ObjectId to Subjects | Required |
-| topicIds | ObjectId array | One or more subject-local topic IDs |
-| difficulty | Enum or MIXED | Eligibility policy |
-| questionCount | Number | Planned range 5 to 50 |
-| timePerQuestionSeconds | Number | Planned range 5 to 120 |
-| selectionMode | Enum | RANDOM_FROM_FILTER or FIXED_QUESTION_IDS |
-| questionIds | ObjectId array | Required only for fixed templates |
-| isActive | Boolean | Learner/host visibility |
-| createdBy | ObjectId to Users | Administrator audit reference |
-| timestamps | Date | Standard timestamps |
+| Field                  | Type                 | Notes                                    |
+| ---------------------- | -------------------- | ---------------------------------------- |
+| \_id                   | ObjectId             | Primary key                              |
+| title                  | String               | Required title                           |
+| description            | String or null       | Optional                                 |
+| subjectId              | ObjectId to Subjects | Required                                 |
+| topicIds               | ObjectId array       | One or more subject-local topic IDs      |
+| difficulty             | Enum or MIXED        | Eligibility policy                       |
+| questionCount          | Number               | Planned range 5 to 50                    |
+| timePerQuestionSeconds | Number               | Planned range 5 to 120                   |
+| selectionMode          | Enum                 | RANDOM_FROM_FILTER or FIXED_QUESTION_IDS |
+| questionIds            | ObjectId array       | Required only for fixed templates        |
+| isActive               | Boolean              | Learner/host visibility                  |
+| createdBy              | ObjectId to Users    | Administrator audit reference            |
+| timestamps             | Date                 | Standard timestamps                      |
 
 **Relationships:** rooms may select a template; matches embed a configuration snapshot and ordered question snapshots.
 
@@ -197,17 +202,17 @@ erDiagram
 
 **Purpose:** durable private-lobby metadata and membership. The high-frequency current-question cursor and deadline are an engine concern, initially held in one server process and later in Redis; they are not repeatedly rewritten to MongoDB.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| code | String | Required, unique uppercase human-friendly code |
-| hostId | ObjectId to Users | Required current host |
-| status | Enum | WAITING, STARTING, IN_PROGRESS, FINISHED, CANCELLED |
-| members | Embedded bounded array | userId, displayNameSnapshot, joinedAt, isReady, disconnectedAt |
-| config | Embedded snapshot | Subject/topics/difficulty/count/timer/capacity/template reference |
-| activeMatchId | ObjectId to Matches or null | Current or completed game link |
-| expiresAt | Date | TTL cleanup for abandoned waiting rooms |
-| timestamps | Date | Standard timestamps |
+| Field         | Type                        | Notes                                                             |
+| ------------- | --------------------------- | ----------------------------------------------------------------- |
+| \_id          | ObjectId                    | Primary key                                                       |
+| code          | String                      | Required, unique uppercase human-friendly code                    |
+| hostId        | ObjectId to Users           | Required current host                                             |
+| status        | Enum                        | WAITING, STARTING, IN_PROGRESS, FINISHED, CANCELLED               |
+| members       | Embedded bounded array      | userId, displayNameSnapshot, joinedAt, isReady, disconnectedAt    |
+| config        | Embedded snapshot           | Subject/topics/difficulty/count/timer/capacity/template reference |
+| activeMatchId | ObjectId to Matches or null | Current or completed game link                                    |
+| expiresAt     | Date                        | TTL cleanup for abandoned waiting rooms                           |
+| timestamps    | Date                        | Standard timestamps                                               |
 
 **Relationships:** host and members reference users; config can reference a quiz template; the launched match references this room.
 
@@ -224,8 +229,20 @@ erDiagram
   "hostId": "665a1d7a7727845c1bba2011",
   "status": "WAITING",
   "members": [
-    { "userId": "665a1d7a7727845c1bba2011", "displayNameSnapshot": "Nithin", "joinedAt": "2026-12-08T11:10:00.000Z", "isReady": true, "disconnectedAt": null },
-    { "userId": "665a1d7a7727845c1bba2012", "displayNameSnapshot": "Asha", "joinedAt": "2026-12-08T11:11:00.000Z", "isReady": true, "disconnectedAt": null }
+    {
+      "userId": "665a1d7a7727845c1bba2011",
+      "displayNameSnapshot": "Nithin",
+      "joinedAt": "2026-12-08T11:10:00.000Z",
+      "isReady": true,
+      "disconnectedAt": null
+    },
+    {
+      "userId": "665a1d7a7727845c1bba2012",
+      "displayNameSnapshot": "Asha",
+      "joinedAt": "2026-12-08T11:11:00.000Z",
+      "isReady": true,
+      "disconnectedAt": null
+    }
   ],
   "config": {
     "quizId": "665a1d7a7727845c1bba2301",
@@ -245,18 +262,18 @@ erDiagram
 
 **Purpose:** immutable record of one launched game. It retains participant/configuration snapshots and ordered question snapshots so results remain explainable if a profile or question later changes.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| roomId, roomCodeSnapshot | ObjectId, String | Source-lobby traceability |
-| status | Enum | STARTING, IN_PROGRESS, FINISHED, CANCELLED |
-| hostId | ObjectId to Users | Host at start |
-| configSnapshot | Embedded object | Subject/topic names and IDs, timing, scoring version |
-| questionSnapshots | Embedded bounded array | Ordered question ID/version/options and protected answer key |
-| participants | Embedded bounded array | User ID, display snapshot, score, rank, result flags |
-| startedAt, completedAt | Date | Server times |
-| version | Number | Game/scoring schema version |
-| timestamps | Date | Standard timestamps |
+| Field                    | Type                   | Notes                                                        |
+| ------------------------ | ---------------------- | ------------------------------------------------------------ |
+| \_id                     | ObjectId               | Primary key                                                  |
+| roomId, roomCodeSnapshot | ObjectId, String       | Source-lobby traceability                                    |
+| status                   | Enum                   | STARTING, IN_PROGRESS, FINISHED, CANCELLED                   |
+| hostId                   | ObjectId to Users      | Host at start                                                |
+| configSnapshot           | Embedded object        | Subject/topic names and IDs, timing, scoring version         |
+| questionSnapshots        | Embedded bounded array | Ordered question ID/version/options and protected answer key |
+| participants             | Embedded bounded array | User ID, display snapshot, score, rank, result flags         |
+| startedAt, completedAt   | Date                   | Server times                                                 |
+| version                  | Number                 | Game/scoring schema version                                  |
+| timestamps               | Date                   | Standard timestamps                                          |
 
 **Relationships:** references room/users; attempts reference the match and player. Question snapshots are embedded to preserve historical correctness and avoid mutable joins while resolving a match. The protected answer key is excluded from all learner projections.
 
@@ -280,11 +297,29 @@ erDiagram
     "scoringPolicyVersion": 1
   },
   "questionSnapshots": [
-    { "position": 1, "questionId": "665a1d7a7727845c1bba2201", "questionVersion": 3, "optionIds": ["A", "B", "C", "D"], "correctOptionId": "B" }
+    {
+      "position": 1,
+      "questionId": "665a1d7a7727845c1bba2201",
+      "questionVersion": 3,
+      "optionIds": ["A", "B", "C", "D"],
+      "correctOptionId": "B"
+    }
   ],
   "participants": [
-    { "userId": "665a1d7a7727845c1bba2011", "displayNameSnapshot": "Nithin", "score": 950, "rank": 1, "completionStatus": "COMPLETED" },
-    { "userId": "665a1d7a7727845c1bba2012", "displayNameSnapshot": "Asha", "score": 850, "rank": 2, "completionStatus": "COMPLETED" }
+    {
+      "userId": "665a1d7a7727845c1bba2011",
+      "displayNameSnapshot": "Nithin",
+      "score": 950,
+      "rank": 1,
+      "completionStatus": "COMPLETED"
+    },
+    {
+      "userId": "665a1d7a7727845c1bba2012",
+      "displayNameSnapshot": "Asha",
+      "score": 850,
+      "rank": 2,
+      "completionStatus": "COMPLETED"
+    }
   ],
   "startedAt": "2026-12-08T11:15:00.000Z",
   "completedAt": "2026-12-08T11:19:00.000Z",
@@ -296,21 +331,21 @@ erDiagram
 
 **Purpose:** one immutable answer outcome per participant per question. Attempts make score calculation auditable and support learner analytics without repeatedly parsing entire match documents.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| matchId | ObjectId to Matches | Required |
-| userId | ObjectId to Users | Required |
-| questionId | ObjectId to Questions | Required historical reference |
-| questionPosition | Number | Required one-based position in match |
-| selectedOptionId | String or null | Null represents timeout/no answer |
-| submittedAt | Date or null | Server receipt time |
-| responseTimeMs | Number or null | Derived from server timestamps |
-| isCorrect | Boolean | Server evaluated |
-| scoreAwarded | Number | Server evaluated and nonnegative |
-| submissionStatus | Enum | ANSWERED, TIMED_OUT, DISCONNECTED |
-| scoringPolicyVersion | Number | Supports audit/explanation |
-| timestamps | Date | Standard timestamps |
+| Field                | Type                  | Notes                                |
+| -------------------- | --------------------- | ------------------------------------ |
+| \_id                 | ObjectId              | Primary key                          |
+| matchId              | ObjectId to Matches   | Required                             |
+| userId               | ObjectId to Users     | Required                             |
+| questionId           | ObjectId to Questions | Required historical reference        |
+| questionPosition     | Number                | Required one-based position in match |
+| selectedOptionId     | String or null        | Null represents timeout/no answer    |
+| submittedAt          | Date or null          | Server receipt time                  |
+| responseTimeMs       | Number or null        | Derived from server timestamps       |
+| isCorrect            | Boolean               | Server evaluated                     |
+| scoreAwarded         | Number                | Server evaluated and nonnegative     |
+| submissionStatus     | Enum                  | ANSWERED, TIMED_OUT, DISCONNECTED    |
+| scoringPolicyVersion | Number                | Supports audit/explanation           |
+| timestamps           | Date                  | Standard timestamps                  |
 
 **Relationships:** each attempt references exactly one match, player, and source question. The historical answer key lives in the protected match question snapshot; the attempt does not duplicate it.
 
@@ -341,15 +376,15 @@ erDiagram
 
 **Purpose:** idempotent record that a player earned an achievement. The achievement catalog can begin as server code; add an achievement-definition collection only when administrators need to manage the catalog.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| userId | ObjectId to Users | Required |
-| achievementCode | String | Required stable code, for example FIRST_WIN |
-| awardedAt | Date | Required |
-| sourceMatchId | ObjectId to Matches or null | Optional evidence |
-| metadata | Embedded object | Small safe progress/snapshot payload |
-| timestamps | Date | Standard timestamps |
+| Field           | Type                        | Notes                                       |
+| --------------- | --------------------------- | ------------------------------------------- |
+| \_id            | ObjectId                    | Primary key                                 |
+| userId          | ObjectId to Users           | Required                                    |
+| achievementCode | String                      | Required stable code, for example FIRST_WIN |
+| awardedAt       | Date                        | Required                                    |
+| sourceMatchId   | ObjectId to Matches or null | Optional evidence                           |
+| metadata        | Embedded object             | Small safe progress/snapshot payload        |
+| timestamps      | Date                        | Standard timestamps                         |
 
 **Indexes:** unique userId, achievementCode for one-time awards; userId, awardedAt for profile display; sourceMatchId for audit.
 

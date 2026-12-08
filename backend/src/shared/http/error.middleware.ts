@@ -10,7 +10,9 @@ type ErrorResponse = Readonly<{
 }>;
 
 export const notFoundHandler: RequestHandler = (request, _response, next) => {
-  next(new AppError(404, 'NOT_FOUND', `Route ${request.method} ${request.originalUrl} was not found.`));
+  next(
+    new AppError(404, 'NOT_FOUND', `Route ${request.method} ${request.originalUrl} was not found.`),
+  );
 };
 
 export const errorHandler: ErrorRequestHandler = (error: unknown, _request, response, _next) => {

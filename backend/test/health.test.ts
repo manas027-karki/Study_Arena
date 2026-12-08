@@ -10,6 +10,7 @@ describe('GET /api/v1/health', () => {
     expect(response.body.data).toMatchObject({
       status: 'ok',
       service: 'quizarena-api',
+      database: 'disconnected',
     });
     expect(response.body.data.timestamp).toEqual(expect.any(String));
   });

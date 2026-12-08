@@ -40,18 +40,18 @@ flowchart LR
 
 ## Component responsibilities
 
-| Component | Responsibilities | Must not own |
-| --- | --- | --- |
-| React SPA | Views, forms, local UI state, REST/socket clients, optimistic presentation only | Score authority, answer validation, game clock |
-| Express API | Versioned REST routes, request validation, authorization, mapping HTTP errors | Long-lived in-memory game state |
-| Socket.IO gateway | Authenticated connections, room subscriptions, event schemas, acknowledgements, disconnect signals | Domain scoring or direct database logic |
-| Auth & user module | Registration, password verification, token issuance/verification, profiles and roles | Quiz content or room ownership logic |
-| Content module | Subjects, topics, questions, quiz templates, eligible-question selection | Exposing answer keys to a client |
-| Room module | Room code, host/members, readiness, configuration and room lifecycle | Accepting game answers or deriving score |
-| Game engine | State machine, deadlines, ordering, submission eligibility, answer evaluation, score calculation | Client trust or presentation rendering |
-| Match & analytics module | Persisted results, attempts, aggregates and history queries | Mutating a live round outside game-engine rules |
-| MongoDB adapter | Mongoose models, repositories, indexes, atomic data writes | HTTP/socket protocol behavior |
-| Redis (future) | Shared ephemeral state, cache, distributed rate limits/locks, Socket.IO adapter | System of record for historical results |
+| Component                | Responsibilities                                                                                   | Must not own                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| React SPA                | Views, forms, local UI state, REST/socket clients, optimistic presentation only                    | Score authority, answer validation, game clock  |
+| Express API              | Versioned REST routes, request validation, authorization, mapping HTTP errors                      | Long-lived in-memory game state                 |
+| Socket.IO gateway        | Authenticated connections, room subscriptions, event schemas, acknowledgements, disconnect signals | Domain scoring or direct database logic         |
+| Auth & user module       | Registration, password verification, token issuance/verification, profiles and roles               | Quiz content or room ownership logic            |
+| Content module           | Subjects, topics, questions, quiz templates, eligible-question selection                           | Exposing answer keys to a client                |
+| Room module              | Room code, host/members, readiness, configuration and room lifecycle                               | Accepting game answers or deriving score        |
+| Game engine              | State machine, deadlines, ordering, submission eligibility, answer evaluation, score calculation   | Client trust or presentation rendering          |
+| Match & analytics module | Persisted results, attempts, aggregates and history queries                                        | Mutating a live round outside game-engine rules |
+| MongoDB adapter          | Mongoose models, repositories, indexes, atomic data writes                                         | HTTP/socket protocol behavior                   |
+| Redis (future)           | Shared ephemeral state, cache, distributed rate limits/locks, Socket.IO adapter                    | System of record for historical results         |
 
 ## Backend module boundaries
 

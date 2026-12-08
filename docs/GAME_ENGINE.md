@@ -25,14 +25,14 @@ stateDiagram-v2
     CANCELLED --> [*]
 ```
 
-| State | Allowed actions | Server-owned data | Exit condition |
-| --- | --- | --- | --- |
-| WAITING | join, leave, host config update, ready toggle, host start | Room membership/config/version | Valid host start or cancellation/expiry |
-| STARTING | reconnect; controlled cancellation | Match snapshot, start deadline, scheduled transition | Server start time reached |
-| QUESTION_ACTIVE | one answer submit per eligible player; reconnect | Current position, question deadline, accepted submissions | Deadline reached or all eligible submissions accepted |
-| QUESTION_ENDED | none that mutate answer | Finalized attempts, per-player score deltas | Next question scheduled or final result finalized |
-| FINISHED | result/history reads, optional rematch request later | Immutable rankings/results | Terminal |
-| CANCELLED | result/support reads only | Reason and partial audit data | Terminal |
+| State           | Allowed actions                                           | Server-owned data                                         | Exit condition                                        |
+| --------------- | --------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------- |
+| WAITING         | join, leave, host config update, ready toggle, host start | Room membership/config/version                            | Valid host start or cancellation/expiry               |
+| STARTING        | reconnect; controlled cancellation                        | Match snapshot, start deadline, scheduled transition      | Server start time reached                             |
+| QUESTION_ACTIVE | one answer submit per eligible player; reconnect          | Current position, question deadline, accepted submissions | Deadline reached or all eligible submissions accepted |
+| QUESTION_ENDED  | none that mutate answer                                   | Finalized attempts, per-player score deltas               | Next question scheduled or final result finalized     |
+| FINISHED        | result/history reads, optional rematch request later      | Immutable rankings/results                                | Terminal                                              |
+| CANCELLED       | result/support reads only                                 | Reason and partial audit data                             | Terminal                                              |
 
 State is stored with a monotonically increasing version/revision. Every transition checks both expected state and version. An incoming late event is rejected or answered with the current safe snapshot rather than reviving an old state.
 
@@ -126,28 +126,28 @@ If persistence fails, no completion event is emitted. The engine retries safely 
 
 ## Player disconnection and reconnection
 
-| Situation | Behavior |
-| --- | --- |
-| Disconnect in WAITING | Mark presence false; host may manage lobby according to room policy |
-| Disconnect in STARTING/QUESTION_ACTIVE | Do not pause timer or remove player; mark disconnected and allow bounded reconnect |
-| Deadline while disconnected | Create timeout/disconnected attempt with zero score |
-| Reconnect before deadline | Authenticate again, verify same participant, restore room channel, send current safe question/deadline if still active |
-| Reconnect after deadline | Send current/recent safe state; never reopen an expired answer window |
-| Reconnect after FINISHED | Send final safe summary and rely on REST for detailed review |
+| Situation                              | Behavior                                                                                                               |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Disconnect in WAITING                  | Mark presence false; host may manage lobby according to room policy                                                    |
+| Disconnect in STARTING/QUESTION_ACTIVE | Do not pause timer or remove player; mark disconnected and allow bounded reconnect                                     |
+| Deadline while disconnected            | Create timeout/disconnected attempt with zero score                                                                    |
+| Reconnect before deadline              | Authenticate again, verify same participant, restore room channel, send current safe question/deadline if still active |
+| Reconnect after deadline               | Send current/recent safe state; never reopen an expired answer window                                                  |
+| Reconnect after FINISHED               | Send final safe summary and rely on REST for detailed review                                                           |
 
 This policy favors fairness to all connected players. A grace period reserves identity/channel state; it does not grant more time.
 
 ## Race-condition controls
 
-| Risk | Control |
-| --- | --- |
-| Two host start commands | Atomic room state/version compare-and-set; unique active match rule |
-| Join versus game start | Start transition freezes roster in one atomic state change; join checks WAITING |
-| Double answer from click/retry | Unique attempt index and idempotent acknowledgement |
-| Deadline and answer arrive together | Compare server receipt timestamp/deadline in guarded state transition |
-| Timer fires after early round end | Timer callback carries match ID/position/revision and no-ops if stale |
-| Two backend instances (future) | Redis coordination/lock or single owner per match before horizontal scaling |
-| Process restart | Reconstruct game state from persisted match snapshot/attempts; reconcile missed deadline before accepting commands |
+| Risk                                | Control                                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Two host start commands             | Atomic room state/version compare-and-set; unique active match rule                                                |
+| Join versus game start              | Start transition freezes roster in one atomic state change; join checks WAITING                                    |
+| Double answer from click/retry      | Unique attempt index and idempotent acknowledgement                                                                |
+| Deadline and answer arrive together | Compare server receipt timestamp/deadline in guarded state transition                                              |
+| Timer fires after early round end   | Timer callback carries match ID/position/revision and no-ops if stale                                              |
+| Two backend instances (future)      | Redis coordination/lock or single owner per match before horizontal scaling                                        |
+| Process restart                     | Reconstruct game state from persisted match snapshot/attempts; reconcile missed deadline before accepting commands |
 
 ## Recovery and observability
 

@@ -14,30 +14,30 @@ QuizArena is a production-oriented, real-time learning platform where students c
 
 ## Planned stack
 
-| Area | Technology |
-| --- | --- |
-| Web client | React, TypeScript, Vite, Tailwind CSS |
-| API and game server | Node.js, Express, TypeScript, Socket.IO |
-| Data | MongoDB, Mongoose |
-| Authentication | JWT, bcrypt |
-| Advanced shared state/cache | Redis |
-| Delivery | Docker, GitHub Actions (future) |
+| Area                        | Technology                              |
+| --------------------------- | --------------------------------------- |
+| Web client                  | React, TypeScript, Vite, Tailwind CSS   |
+| API and game server         | Node.js, Express, TypeScript, Socket.IO |
+| Data                        | MongoDB, Mongoose                       |
+| Authentication              | JWT, bcrypt                             |
+| Advanced shared state/cache | Redis                                   |
+| Delivery                    | Docker, GitHub Actions (future)         |
 
 ## Documentation map
 
-| Document | Contents |
-| --- | --- |
-| [Project overview](docs/PROJECT_OVERVIEW.md) | Product scope, users, goals, and non-goals |
-| [Requirements](docs/REQUIREMENTS.md) | MVP and advanced feature requirements |
-| [System architecture](docs/SYSTEM_ARCHITECTURE.md) | Components, data flows, and Mermaid diagrams |
-| [Database design](docs/DATABASE_DESIGN.md) | MongoDB collections, indexes, validation, and examples |
-| [API specification](docs/API_SPECIFICATION.md) | Preliminary REST resource contracts |
-| [Socket events](docs/SOCKET_EVENTS.md) | Real-time event contracts and validation |
-| [Game engine](docs/GAME_ENGINE.md) | Server-authoritative lifecycle and scoring design |
-| [Security](docs/SECURITY.md) | Authentication, abuse prevention, and data integrity |
-| [Development roadmap](docs/DEVELOPMENT_ROADMAP.md) | Delivery phases and definition of done |
-| [Tech stack](docs/TECH_STACK.md) | Technology decisions and conventions |
-| [Progress tracker](docs/PROGRESS_TRACKER.md) | Current scope and completion tracker |
+| Document                                           | Contents                                               |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| [Project overview](docs/PROJECT_OVERVIEW.md)       | Product scope, users, goals, and non-goals             |
+| [Requirements](docs/REQUIREMENTS.md)               | MVP and advanced feature requirements                  |
+| [System architecture](docs/SYSTEM_ARCHITECTURE.md) | Components, data flows, and Mermaid diagrams           |
+| [Database design](docs/DATABASE_DESIGN.md)         | MongoDB collections, indexes, validation, and examples |
+| [API specification](docs/API_SPECIFICATION.md)     | Preliminary REST resource contracts                    |
+| [Socket events](docs/SOCKET_EVENTS.md)             | Real-time event contracts and validation               |
+| [Game engine](docs/GAME_ENGINE.md)                 | Server-authoritative lifecycle and scoring design      |
+| [Security](docs/SECURITY.md)                       | Authentication, abuse prevention, and data integrity   |
+| [Development roadmap](docs/DEVELOPMENT_ROADMAP.md) | Delivery phases and definition of done                 |
+| [Tech stack](docs/TECH_STACK.md)                   | Technology decisions and conventions                   |
+| [Progress tracker](docs/PROGRESS_TRACKER.md)       | Current scope and completion tracker                   |
 
 ## Planned repository layout
 

@@ -6,12 +6,14 @@ const environmentSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   CORS_ORIGIN: z.string().url().default('http://localhost:5173'),
+  MONGODB_URI: z.string().min(1).default('mongodb://127.0.0.1:27017/quizarena'),
 });
 
 export type Environment = Readonly<{
   nodeEnv: 'development' | 'test' | 'production';
   port: number;
   corsOrigin: string;
+  mongodbUri: string;
 }>;
 
 export function parseEnvironment(environment: NodeJS.ProcessEnv): Environment {
@@ -25,6 +27,7 @@ export function parseEnvironment(environment: NodeJS.ProcessEnv): Environment {
     nodeEnv: result.data.NODE_ENV,
     port: result.data.PORT,
     corsOrigin: result.data.CORS_ORIGIN,
+    mongodbUri: result.data.MONGODB_URI,
   };
 }
 

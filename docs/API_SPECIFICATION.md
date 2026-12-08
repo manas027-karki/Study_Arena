@@ -81,7 +81,12 @@ Expected status codes: 200 (read/update), 201 (created), 204 (no content), 400 (
 ```json
 {
   "data": {
-    "user": { "id": "665a1d7a7727845c1bba2011", "email": "nithin@example.com", "displayName": "Nithin", "role": "STUDENT" },
+    "user": {
+      "id": "665a1d7a7727845c1bba2011",
+      "email": "nithin@example.com",
+      "displayName": "Nithin",
+      "role": "STUDENT"
+    },
     "accessToken": "eyJ...",
     "expiresInSeconds": 900
   }
@@ -194,7 +199,12 @@ Invalid email/password returns one generic 401 response to reduce account enumer
     "accuracyPercent": 72.2,
     "averageResponseTimeMs": 8530,
     "byTopic": [
-      { "subjectId": "665a1d7a7727845c1bba2101", "topicId": "665a1d7a7727845c1bba2112", "attempts": 30, "accuracyPercent": 80.0 }
+      {
+        "subjectId": "665a1d7a7727845c1bba2101",
+        "topicId": "665a1d7a7727845c1bba2112",
+        "attempts": 30,
+        "accuracyPercent": 80.0
+      }
     ]
   }
 }
@@ -255,7 +265,10 @@ All question-management endpoints require ADMIN. Learners receive questions only
       "subjectId": "665a1d7a7727845c1bba2101",
       "topicId": "665a1d7a7727845c1bba2112",
       "prompt": "Which protocol provides reliable, ordered byte-stream delivery?",
-      "options": [{ "id": "A", "text": "UDP" }, { "id": "B", "text": "TCP" }],
+      "options": [
+        { "id": "A", "text": "UDP" },
+        { "id": "B", "text": "TCP" }
+      ],
       "correctOptionId": "B",
       "difficulty": "EASY",
       "status": "PUBLISHED",
@@ -409,7 +422,9 @@ REST operations establish durable room state. The same state changes are broadca
     "code": "NET8KQ",
     "status": "WAITING",
     "hostId": "665a1d7a7727845c1bba2011",
-    "members": [{ "userId": "665a1d7a7727845c1bba2011", "displayName": "Nithin", "isReady": false }],
+    "members": [
+      { "userId": "665a1d7a7727845c1bba2011", "displayName": "Nithin", "isReady": false }
+    ],
     "config": { "questionCount": 10, "timePerQuestionSeconds": 20, "maxPlayers": 6 }
   }
 }
@@ -550,7 +565,10 @@ The service validates minimum player count, readiness, question availability, ho
       {
         "position": 1,
         "prompt": "Which protocol provides reliable, ordered byte-stream delivery?",
-        "options": [{ "id": "A", "text": "UDP" }, { "id": "B", "text": "TCP" }],
+        "options": [
+          { "id": "A", "text": "UDP" },
+          { "id": "B", "text": "TCP" }
+        ],
         "selectedOptionId": "B",
         "correctOptionId": "B",
         "isCorrect": true,

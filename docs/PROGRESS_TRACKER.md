@@ -2,24 +2,24 @@
 
 ## Current status
 
-**Active phase:** Phase 2 — Development environment and project setup  
-**Implementation status:** React/Vite/Tailwind and Express/TypeScript foundations are present. No authentication, database, quiz, game-engine, or Socket.IO product feature has been implemented.
+**Active phase:** Phase 3 - MongoDB database design and integration (Phase 2 foundation verified)  
+**Implementation status:** React/Vite/Tailwind and Express/TypeScript foundations are verified locally (`npm run check` and `npm run build` pass). MongoDB connection wiring and initial environment validation are in place; core domain models and feature APIs are not implemented yet.
 
 ## Phase checklist
 
-| Phase | Status | Evidence |
-| --- | --- | --- |
-| 1. Project planning and documentation | Complete | All requested planning documents in `docs/` |
-| 2. Development environment and project setup | In progress | npm workspaces, strict TypeScript, lint/format config, tests, environment validation, and health endpoint added; dependency installation and full command verification pending registry access |
-| 3. MongoDB database design and integration | Planned | [Database design](DATABASE_DESIGN.md) only |
-| 4. Authentication and authorization | Planned | [API](API_SPECIFICATION.md) and [Security](SECURITY.md) only |
-| 5. Quiz management system | Planned | Requirements and resource contracts only |
-| 6. Real-time multiplayer game engine | Planned | [Socket events](SOCKET_EVENTS.md) and [Game engine](GAME_ENGINE.md) |
-| 7. Scoring and gamification | Planned | Data model and roadmap only |
-| 8. Frontend development and integration | Not started | No frontend directory |
-| 9. Advanced backend engineering | Deferred | Redis and Docker deliberately deferred |
-| 10. Testing and deployment | Not started | Strategy documented; no automation configured |
-| 11. Resume and interview preparation | Not started | Roadmap documented |
+| Phase                                        | Status      | Evidence                                                                                                                                                                    |
+| -------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Project planning and documentation        | Complete    | All requested planning documents in `docs/`                                                                                                                                 |
+| 2. Development environment and project setup | Complete    | npm workspaces, strict TypeScript, lint/format/test/build config, env validation, and health endpoint verified locally                                                      |
+| 3. MongoDB database design and integration   | In progress | [Database design](DATABASE_DESIGN.md), Mongoose dependency, env/config DB URI validation, connection module, server startup/shutdown DB wiring, initial User model scaffold |
+| 4. Authentication and authorization          | Planned     | [API](API_SPECIFICATION.md) and [Security](SECURITY.md) only                                                                                                                |
+| 5. Quiz management system                    | Planned     | Requirements and resource contracts only                                                                                                                                    |
+| 6. Real-time multiplayer game engine         | Planned     | [Socket events](SOCKET_EVENTS.md) and [Game engine](GAME_ENGINE.md)                                                                                                         |
+| 7. Scoring and gamification                  | Planned     | Data model and roadmap only                                                                                                                                                 |
+| 8. Frontend development and integration      | Not started | Placeholder client only; no product screens/integration                                                                                                                     |
+| 9. Advanced backend engineering              | Deferred    | Redis and Docker deliberately deferred                                                                                                                                      |
+| 10. Testing and deployment                   | Not started | Strategy documented; no automation configured                                                                                                                               |
+| 11. Resume and interview preparation         | Not started | Roadmap documented                                                                                                                                                          |
 
 ## Phase 1 completion checklist
 
@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Install workspace dependencies, run the documented quality checks, and resolve any version-specific tooling issues. Then finish Phase 2 by confirming the frontend build, backend test suite, and health endpoint locally before beginning Phase 3 database integration.
+Finish Phase 3 by adding the remaining core Mongoose models (subjects/topics, questions, quizzes/templates as needed, rooms, matches, attempts, achievements), connection/index bootstrap strategy, and a minimal database health/readiness check. Then begin Phase 4 authentication (register/login/me) with JWT and bcrypt.

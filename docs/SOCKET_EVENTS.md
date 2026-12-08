@@ -93,7 +93,12 @@ The event contains no stack trace, raw database error, token, or answer data.
 **Payload**
 
 ```json
-{ "clientRequestId": "4f7c0ca7-8bdc-4efc-9f5e-870655889101", "roomCode": "NET8KQ", "isReady": true, "expectedVersion": 4 }
+{
+  "clientRequestId": "4f7c0ca7-8bdc-4efc-9f5e-870655889101",
+  "roomCode": "NET8KQ",
+  "isReady": true,
+  "expectedVersion": 4
+}
 ```
 
 **Validation:** caller is a member; room is WAITING; boolean readiness; expected version is current or safely reconciled.
@@ -110,7 +115,12 @@ The event contains no stack trace, raw database error, token, or answer data.
   "clientRequestId": "4f7c0ca7-8bdc-4efc-9f5e-870655889101",
   "roomCode": "NET8KQ",
   "expectedVersion": 4,
-  "config": { "difficulty": "MEDIUM", "questionCount": 15, "timePerQuestionSeconds": 25, "maxPlayers": 8 }
+  "config": {
+    "difficulty": "MEDIUM",
+    "questionCount": 15,
+    "timePerQuestionSeconds": 25,
+    "maxPlayers": 8
+  }
 }
 ```
 
@@ -130,7 +140,14 @@ The event contains no stack trace, raw database error, token, or answer data.
     "status": "WAITING",
     "version": 5,
     "hostId": "665a1d7a7727845c1bba2011",
-    "members": [{ "userId": "665a1d7a7727845c1bba2011", "displayName": "Nithin", "isReady": true, "isConnected": true }],
+    "members": [
+      {
+        "userId": "665a1d7a7727845c1bba2011",
+        "displayName": "Nithin",
+        "isReady": true,
+        "isConnected": true
+      }
+    ],
     "config": { "questionCount": 15, "timePerQuestionSeconds": 25, "maxPlayers": 8 }
   }
 }
@@ -147,7 +164,11 @@ No future question list or answer data appears in this payload.
 **Payload**
 
 ```json
-{ "clientRequestId": "4f7c0ca7-8bdc-4efc-9f5e-870655889101", "roomCode": "NET8KQ", "expectedVersion": 5 }
+{
+  "clientRequestId": "4f7c0ca7-8bdc-4efc-9f5e-870655889101",
+  "roomCode": "NET8KQ",
+  "expectedVersion": 5
+}
 ```
 
 **Validation:** caller is current host; room is WAITING; minimum two members (MVP rule); all required members are ready; question filter yields exact count; no active match exists; version/state compare-and-set succeeds.
@@ -182,7 +203,10 @@ Clients render the countdown from startsAt. They do not start a local game indep
     "totalQuestions": 10,
     "questionId": "665a1d7a7727845c1bba2201",
     "prompt": "Which protocol provides reliable, ordered byte-stream delivery?",
-    "options": [{ "id": "A", "text": "UDP" }, { "id": "B", "text": "TCP" }]
+    "options": [
+      { "id": "A", "text": "UDP" },
+      { "id": "B", "text": "TCP" }
+    ]
   },
   "questionStartsAt": "2026-12-08T11:15:05.000Z",
   "questionEndsAt": "2026-12-08T11:15:25.000Z",
@@ -216,7 +240,11 @@ Clients render the countdown from startsAt. They do not start a local game indep
 **Purpose:** confirm receipt only.
 
 ```json
-{ "accepted": true, "questionId": "665a1d7a7727845c1bba2201", "receivedAt": "2026-12-08T11:15:07.250Z" }
+{
+  "accepted": true,
+  "questionId": "665a1d7a7727845c1bba2201",
+  "receivedAt": "2026-12-08T11:15:07.250Z"
+}
 ```
 
 ### game:question:ended
@@ -242,7 +270,13 @@ Clients render the countdown from startsAt. They do not start a local game indep
 **Purpose:** report that participant's safe post-round score result.
 
 ```json
-{ "matchId": "665a1d7a7727845c1bba2501", "position": 1, "score": 950, "scoreDelta": 950, "isCorrect": true }
+{
+  "matchId": "665a1d7a7727845c1bba2501",
+  "position": 1,
+  "score": 950,
+  "scoreDelta": 950,
+  "isCorrect": true
+}
 ```
 
 The event is private because detailed correctness/score deltas may reveal unnecessary opponent information.
@@ -290,7 +324,12 @@ Clients then load detailed result/history via authorized REST endpoints.
 **Purpose:** communicate a participant's connection status without removing them from the match.
 
 ```json
-{ "roomCode": "NET8KQ", "userId": "665a1d7a7727845c1bba2012", "disconnectedAt": "2026-12-08T11:16:00.000Z", "graceEndsAt": "2026-12-08T11:16:30.000Z" }
+{
+  "roomCode": "NET8KQ",
+  "userId": "665a1d7a7727845c1bba2012",
+  "disconnectedAt": "2026-12-08T11:16:00.000Z",
+  "graceEndsAt": "2026-12-08T11:16:30.000Z"
+}
 ```
 
 **Behavior:** socket disconnect sets ephemeral presence false. The game timer continues. The engine may reserve rejoin for a bounded grace period; it never pauses for one player.
@@ -324,17 +363,17 @@ Clients then load detailed result/history via authorized REST endpoints.
 
 ## Validation and delivery matrix
 
-| Concern | Required behavior |
-| --- | --- |
-| Authentication | Gateway rejects invalid/expired token before events are handled |
-| Authorization | Service checks room host/member/match participant from socket principal |
-| Schema | Validate payload type, fields, sizes, enums, UUIDs, and IDs before service call |
-| State | Expected state/version appears in atomic update or engine transition check |
-| Duplicate delivery | clientRequestId plus unique attempt index make retry safe |
-| Ordering | Match/question ID and server state prevent stale client commands from applying |
-| Rate limits | Bound joins, readiness/config changes, answer attempts, and invalid-event bursts |
-| Audience | Emit room data only to authorized channels; send private score details to user channel |
-| Recovery | A reconnect gets authoritative snapshot, not client-supplied state |
+| Concern            | Required behavior                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| Authentication     | Gateway rejects invalid/expired token before events are handled                        |
+| Authorization      | Service checks room host/member/match participant from socket principal                |
+| Schema             | Validate payload type, fields, sizes, enums, UUIDs, and IDs before service call        |
+| State              | Expected state/version appears in atomic update or engine transition check             |
+| Duplicate delivery | clientRequestId plus unique attempt index make retry safe                              |
+| Ordering           | Match/question ID and server state prevent stale client commands from applying         |
+| Rate limits        | Bound joins, readiness/config changes, answer attempts, and invalid-event bursts       |
+| Audience           | Emit room data only to authorized channels; send private score details to user channel |
+| Recovery           | A reconnect gets authoritative snapshot, not client-supplied state                     |
 
 ## Versioning rule
 

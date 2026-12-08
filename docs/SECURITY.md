@@ -36,15 +36,15 @@ Security controls are layered: browser/UI validation improves usability, request
 
 ## Authorization and room access
 
-| Action | Required server-side check |
-| --- | --- |
-| View/edit own profile | JWT subject equals target user |
-| Manage question/quiz/subject content | Principal role is ADMIN |
-| Read a room | Principal is a current member, unless a deliberately limited pre-join route is added |
-| Join room | Waiting state, not expired, capacity, authenticated identity, atomic membership add |
-| Update config/start/kick | Principal is current room host and room is WAITING |
-| Submit answer | Principal is a participant in the active match and question is current |
-| Read result/leaderboard | Principal participated in match, or is ADMIN for support |
+| Action                               | Required server-side check                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------ |
+| View/edit own profile                | JWT subject equals target user                                                       |
+| Manage question/quiz/subject content | Principal role is ADMIN                                                              |
+| Read a room                          | Principal is a current member, unless a deliberately limited pre-join route is added |
+| Join room                            | Waiting state, not expired, capacity, authenticated identity, atomic membership add  |
+| Update config/start/kick             | Principal is current room host and room is WAITING                                   |
+| Submit answer                        | Principal is a participant in the active match and question is current               |
+| Read result/leaderboard              | Principal participated in match, or is ADMIN for support                             |
 
 Room codes are convenient identifiers, not passwords or authorization. A guessed code must still pass every membership/state rule. Consider an explicit room password/invite-token feature only if product requirements demand it; do not misrepresent short codes as strong access secrets.
 
@@ -63,16 +63,16 @@ Correct answers may be returned only after the engine commits the round to QUEST
 
 ## Race conditions and data consistency
 
-| Risk | Required control |
-| --- | --- |
-| Concurrent join/leave/config operations | Atomic database update with status/version predicates |
-| Host starts twice | One guarded state transition; one active match per room |
-| Duplicate/retried socket answer | Idempotency-aware handler plus unique matchId/userId/questionId index |
-| Answer at deadline | Server receipt time and guarded state/revision decide outcome |
-| Stale timer callback | Include match ID, question position, revision; callback becomes no-op when stale |
-| Partial match finalization | Transaction for attempts, scores/ranks, match/room status when supported |
-| Question edits after start | Immutable match question snapshot/version |
-| Process restart | Recover active state from match snapshot and attempts before accepting new commands |
+| Risk                                    | Required control                                                                    |
+| --------------------------------------- | ----------------------------------------------------------------------------------- |
+| Concurrent join/leave/config operations | Atomic database update with status/version predicates                               |
+| Host starts twice                       | One guarded state transition; one active match per room                             |
+| Duplicate/retried socket answer         | Idempotency-aware handler plus unique matchId/userId/questionId index               |
+| Answer at deadline                      | Server receipt time and guarded state/revision decide outcome                       |
+| Stale timer callback                    | Include match ID, question position, revision; callback becomes no-op when stale    |
+| Partial match finalization              | Transaction for attempts, scores/ranks, match/room status when supported            |
+| Question edits after start              | Immutable match question snapshot/version                                           |
+| Process restart                         | Recover active state from match snapshot and attempts before accepting new commands |
 
 All write paths define expected current state rather than read-then-write without a predicate. Final results must be reproducible from immutable attempts and stored scoring-policy version.
 
