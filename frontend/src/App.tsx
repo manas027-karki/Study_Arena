@@ -229,7 +229,7 @@ export function App() {
           </p>
           {!room && (
             <div className="mt-4 space-y-3">
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <select
                   className="rounded bg-slate-800 px-3 py-2"
                   value={subjectId}
@@ -242,6 +242,40 @@ export function App() {
                     </option>
                   ))}
                 </select>
+                <select
+                  className="rounded bg-slate-800 px-3 py-2"
+                  value={difficulty}
+                  onChange={(e) =>
+                    setDifficulty(e.target.value as 'EASY' | 'MEDIUM' | 'HARD' | 'MIXED')
+                  }
+                >
+                  <option value="MIXED">Mixed</option>
+                  <option value="EASY">Easy</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HARD">Hard</option>
+                </select>
+                <label className="text-sm text-slate-300">
+                  Q
+                  <input
+                    className="ml-2 w-20 rounded bg-slate-800 px-2 py-2"
+                    type="number"
+                    min={1}
+                    max={50}
+                    value={questionCount}
+                    onChange={(e) => setQuestionCount(Number(e.target.value))}
+                  />
+                </label>
+                <label className="text-sm text-slate-300">
+                  Sec
+                  <input
+                    className="ml-2 w-24 rounded bg-slate-800 px-2 py-2"
+                    type="number"
+                    min={5}
+                    max={300}
+                    value={timePerQuestionSec}
+                    onChange={(e) => setTimePerQuestionSec(Number(e.target.value))}
+                  />
+                </label>
                 <button
                   className="rounded bg-cyan-500 px-4 py-2 font-semibold text-slate-950"
                   onClick={createRoom}
