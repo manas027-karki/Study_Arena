@@ -1,6 +1,7 @@
 import type { RequestHandler } from 'express';
 
 import { AppError } from '../../shared/errors/app-error';
+import type { AuthRole } from './auth.types';
 import { verifyAccessToken } from './token';
 
 export const requireAuth: RequestHandler = (request, _response, next) => {
@@ -24,3 +25,19 @@ export const requireAuth: RequestHandler = (request, _response, next) => {
     next(new AppError(401, 'UNAUTHORIZED', 'Invalid or expired access token.'));
   }
 };
+
+export function requireRole(...roles: AuthRole[]): RequestHandler {
+  return (request, _response, next) => {
+    if (request.auth === undefined) {
+      next(new AppError(401, 'UNAUTHORIZED', 'Authentication is required.'));
+      return;
+    }
+
+    if (!roles.includes(request.auth.role)) {
+      next(new AppError(403, 'FORBIDDEN', 'You do not have permission to perform this action.'));
+      return;
+    }
+
+    next();
+  };
+}

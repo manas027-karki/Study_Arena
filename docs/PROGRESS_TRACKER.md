@@ -2,8 +2,8 @@
 
 ## Current status
 
-**Active phase:** Phase 4 - Authentication and authorization (Phase 3 DB foundation in progress)  
-**Implementation status:** Foundations are verified locally (`npm run check` and `npm run build` pass). MongoDB connection wiring and core domain models are scaffolded. Initial auth endpoints (`register/login/me`) with validation, bcrypt hashing, JWT access tokens, and auth middleware are implemented with basic route tests; DB-backed integration tests and full auth hardening remain.
+**Active phase:** Phase 5 - Quiz/question management foundations (Auth/DB foundations in place)  
+**Implementation status:** Foundations are verified locally (`npm run check` and `npm run build` pass). DB wiring/models are scaffolded. Auth (`register/login/me`, JWT, bcryptjs, role guard) and initial admin content APIs (`subjects`, `questions`) are implemented with basic route/authorization tests; DB-backed integration tests and full game/room flows remain.
 
 ## Phase checklist
 
@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Complete Phase 4 by adding full integration tests against an isolated test DB, refresh-token/session strategy (if needed), role guards, and password-reset/email-verification decisions. Then begin Phase 5 quiz/question management endpoints.
+Add DB-backed integration tests (isolated MongoDB), complete subject/question CRUD + publish rules, then implement room/lobby APIs and Socket.IO game engine (Phase 6) with server-authoritative timing/scoring.
