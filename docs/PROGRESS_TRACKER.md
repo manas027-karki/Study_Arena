@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Build out Phase 6 game engine: room ready/start flow, server-authoritative question timers/deadlines, answer submission/idempotency, scoring, leaderboard/events, and match/attempt persistence; add DB-backed integration tests.
+Harden Phase 6: handle disconnect/reconnect, host transfer/cancel, all-answered early advance, stronger payload validation, and DB-backed integration tests for room/game flows. Then move to Phase 7/8 (scoring polish + frontend integration).
