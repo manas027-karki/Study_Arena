@@ -149,6 +149,26 @@ export function createSocketServer(httpServer: HttpServer): Server {
         try {
           const result = await submitAnswer(normalizedCode, auth.userId, selectedOptionId);
           socket.emit('game:answer:ack', result);
+
+          if (result.data.accepted && result.data.allAnswered) {
+            const reveal = await revealCurrentQuestion(normalizedCode);
+            if (!('alreadyClosed' in reveal.data)) {
+              io.to(`room:${normalizedCode}`).emit('game:question:result', reveal);
+              const next = await advanceOrFinish(normalizedCode);
+              if (next.data.finished) {
+                io.to(`room:${normalizedCode}`).emit('game:finished', next);
+                await emitRoomState(normalizedCode);
+              } else {
+                io.to(`room:${normalizedCode}`).emit('game:question', {
+                  data: { question: next.data.question },
+                });
+                await scheduleQuestionAdvance(
+                  normalizedCode,
+                  new Date(next.data.question.deadlineAt).getTime(),
+                );
+              }
+            }
+          }
         } catch (error: unknown) {
           const message = error instanceof Error ? error.message : 'Could not submit answer.';
           socket.emit('game:error', { error: { code: 'ANSWER_SUBMIT_FAILED', message } });

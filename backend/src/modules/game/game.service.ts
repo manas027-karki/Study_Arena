@@ -18,6 +18,7 @@ type RuntimeQuestion = {
   startedAt: Date;
   deadlineAt: Date;
   answeredUserIds: Set<string>;
+  closed: boolean;
 };
 
 type RuntimeMatch = {
@@ -160,6 +161,7 @@ export async function startGame(roomCode: string, hostUserId: string) {
       startedAt: now,
       deadlineAt: new Date(now.getTime() + room.config.timePerQuestionSec * 1000),
       answeredUserIds: new Set<string>(),
+      closed: false,
     })),
     timer: null,
   };
@@ -204,13 +206,17 @@ export async function submitAnswer(roomCode: string, userId: string, selectedOpt
   if (room.status !== 'IN_PROGRESS')
     throw new AppError(409, 'INVALID_ROOM_STATE', 'Room is not in progress.');
 
+  if (q.closed) {
+    return { data: { accepted: false, reason: 'QUESTION_CLOSED' as const, allAnswered: false } };
+  }
+
   if (q.answeredUserIds.has(userId)) {
-    return { data: { accepted: false, reason: 'ALREADY_ANSWERED' as const } };
+    return { data: { accepted: false, reason: 'ALREADY_ANSWERED' as const, allAnswered: false } };
   }
 
   const now = new Date();
   if (now.getTime() > q.deadlineAt.getTime()) {
-    return { data: { accepted: false, reason: 'DEADLINE_PASSED' as const } };
+    return { data: { accepted: false, reason: 'DEADLINE_PASSED' as const, allAnswered: false } };
   }
 
   const isCorrect = selectedOptionId === q.correctOptionId;
@@ -256,13 +262,42 @@ export async function submitAnswer(roomCode: string, userId: string, selectedOpt
     },
   );
 
-  return { data: { accepted: true as const, isCorrect, scoreAwarded, responseTimeMs } };
+  const activeMemberCount = room.members.length;
+  const allAnswered = q.answeredUserIds.size >= activeMemberCount;
+  return {
+    data: { accepted: true as const, isCorrect, scoreAwarded, responseTimeMs, allAnswered },
+  };
 }
 
 export async function revealCurrentQuestion(roomCode: string) {
   const runtime = getRuntime(roomCode);
   const q = runtime.questions[runtime.currentIndex];
   if (q === undefined) throw new AppError(409, 'GAME_NOT_RUNNING', 'No active question.');
+  if (q.closed) {
+    const match = await MatchModel.findById(runtime.matchId).lean();
+    const leaderboard = (match?.participants ?? [])
+      .map((p) => ({
+        userId: String(p.userId),
+        displayName: p.displayNameSnapshot,
+        score: p.score,
+        correctCount: p.correctCount,
+        incorrectCount: p.incorrectCount,
+        unansweredCount: p.unansweredCount,
+      }))
+      .sort((a, b) => b.score - a.score || a.displayName.localeCompare(b.displayName));
+    return {
+      data: {
+        matchId: runtime.matchId,
+        questionId: q.questionId,
+        position: q.position,
+        correctOptionId: q.correctOptionId,
+        explanation: q.explanation,
+        leaderboard,
+        alreadyClosed: true as const,
+      },
+    };
+  }
+  q.closed = true;
 
   const match = await MatchModel.findById(runtime.matchId).lean();
   if (match === null) throw new AppError(404, 'MATCH_NOT_FOUND', 'Match was not found.');
@@ -345,6 +380,7 @@ export async function advanceOrFinish(roomCode: string) {
   q.startedAt = now;
   q.deadlineAt = new Date(now.getTime() + runtime.timePerQuestionSec * 1000);
   q.answeredUserIds = new Set<string>();
+  q.closed = false;
   return {
     data: { finished: false as const, question: getCurrentQuestionPayload(roomCode).data.question },
   };

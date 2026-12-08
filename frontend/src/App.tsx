@@ -41,6 +41,9 @@ export function App() {
   const [displayName, setDisplayName] = useState('');
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectId, setSubjectId] = useState('');
+  const [difficulty, setDifficulty] = useState<'EASY' | 'MEDIUM' | 'HARD' | 'MIXED'>('MIXED');
+  const [questionCount, setQuestionCount] = useState(5);
+  const [timePerQuestionSec, setTimePerQuestionSec] = useState(20);
   const [room, setRoom] = useState<Room | null>(null);
   const [roomCodeInput, setRoomCodeInput] = useState('');
   const [question, setQuestion] = useState<QuestionPayload | null>(null);
@@ -121,9 +124,9 @@ export function App() {
         subjectName: subject.name,
         topicIds: subject.topics.map((t) => t._id),
         topicNames: subject.topics.map((t) => t.name),
-        difficulty: 'MIXED',
-        questionCount: 5,
-        timePerQuestionSec: 20,
+        difficulty,
+        questionCount,
+        timePerQuestionSec,
         maxPlayers: 10,
       });
       setRoom(res.data.room);
