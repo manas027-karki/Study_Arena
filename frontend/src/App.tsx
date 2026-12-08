@@ -1,8 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { io, type Socket } from 'socket.io-client';
+import { io } from 'socket.io-client';
 
 import { api, type AuthUser } from './api';
 
+type Subject = {
+  _id: string;
+  name: string;
+  slug: string;
+  topics: Array<{ _id: string; name: string }>;
+};
 type Room = {
   code: string;
   status: string;
@@ -10,7 +16,6 @@ type Room = {
   members: Array<{ userId: string; displayNameSnapshot: string; isReady: boolean }>;
   config: { subjectName: string; questionCount: number; timePerQuestionSec: number };
 };
-
 type QuestionPayload = {
   questionId: string;
   position: number;
@@ -19,7 +24,6 @@ type QuestionPayload = {
   options: Array<{ id: string; text: string }>;
   deadlineAt: string;
 };
-
 type QuestionResult = {
   correctOptionId: string;
   explanation: string | null;
@@ -35,6 +39,8 @@ export function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [subjectId, setSubjectId] = useState('');
   const [room, setRoom] = useState<Room | null>(null);
   const [roomCodeInput, setRoomCodeInput] = useState('');
   const [question, setQuestion] = useState<QuestionPayload | null>(null);
@@ -55,21 +61,32 @@ export function App() {
       setQuestion(payload.data.question);
       setMessage('');
     });
-    socket.on('game:question:result', (payload: { data: QuestionResult }) => {
-      setResult(payload.data);
-    });
+    socket.on('game:question:result', (payload: { data: QuestionResult }) =>
+      setResult(payload.data),
+    );
     socket.on('game:finished', () => {
       setQuestion(null);
       setMessage('Game finished.');
     });
-    socket.on('game:error', (payload: { error?: { message?: string } }) => {
-      setMessage(payload.error?.message ?? 'Game error.');
-    });
+    socket.on('game:error', (payload: { error?: { message?: string } }) =>
+      setMessage(payload.error?.message ?? 'Game error.'),
+    );
     return () => {
       socket.off();
       socket.disconnect();
     };
   }, [socket]);
+
+  useEffect(() => {
+    if (!token) return;
+    void api
+      .listSubjects(token)
+      .then((res) => {
+        setSubjects(res.data.subjects);
+        if (res.data.subjects[0]) setSubjectId(res.data.subjects[0]._id);
+      })
+      .catch(() => {});
+  }, [token]);
 
   async function handleAuth(e: React.FormEvent) {
     e.preventDefault();
@@ -91,14 +108,19 @@ export function App() {
 
   async function createRoom() {
     if (!token) return;
+    const subject = subjects.find((s) => s._id === subjectId);
+    if (!subject) {
+      setMessage('Select a subject first (run seed if none exist).');
+      return;
+    }
     setBusy(true);
     setMessage('');
     try {
       const res = await api.createRoom(token, {
-        subjectId: '000000000000000000000000',
-        subjectName: 'General',
-        topicIds: [],
-        topicNames: [],
+        subjectId: subject._id,
+        subjectName: subject.name,
+        topicIds: subject.topics.map((t) => t._id),
+        topicNames: subject.topics.map((t) => t.name),
         difficulty: 'MIXED',
         questionCount: 5,
         timePerQuestionSec: 20,
@@ -129,20 +151,19 @@ export function App() {
   }
 
   function toggleReady() {
-    if (!socket || !room) return;
-    const me = room.members.find((m) => m.userId === user?.id);
-    socket.emit('room:ready', { code: room.code, isReady: !(me?.isReady ?? false) });
+    if (socket && room) {
+      const me = room.members.find((m) => m.userId === user?.id);
+      socket.emit('room:ready', { code: room.code, isReady: !(me?.isReady ?? false) });
+    }
   }
-
   function startGame() {
-    if (!socket || !room) return;
-    socket.emit('game:start', { code: room.code });
+    if (socket && room) socket.emit('game:start', { code: room.code });
   }
-
   function submitAnswer(optionId: string) {
-    if (!socket || !room) return;
-    socket.emit('game:answer:submit', { code: room.code, selectedOptionId: optionId });
-    setMessage('Answer submitted.');
+    if (socket && room) {
+      socket.emit('game:answer:submit', { code: room.code, selectedOptionId: optionId });
+      setMessage('Answer submitted.');
+    }
   }
 
   if (!user) {
@@ -204,27 +225,50 @@ export function App() {
             Signed in as {user.displayName} ({user.role})
           </p>
           {!room && (
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <button
-                className="rounded bg-cyan-500 px-4 py-2 font-semibold text-slate-950"
-                onClick={createRoom}
-                disabled={busy}
-              >
-                Create room
-              </button>
-              <input
-                className="rounded bg-slate-800 px-3 py-2"
-                placeholder="Room code"
-                value={roomCodeInput}
-                onChange={(e) => setRoomCodeInput(e.target.value)}
-              />
-              <button
-                className="rounded bg-slate-700 px-4 py-2 font-semibold"
-                onClick={joinRoom}
-                disabled={busy}
-              >
-                Join room
-              </button>
+            <div className="mt-4 space-y-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <select
+                  className="rounded bg-slate-800 px-3 py-2"
+                  value={subjectId}
+                  onChange={(e) => setSubjectId(e.target.value)}
+                >
+                  <option value="">Select subject</option>
+                  {subjects.map((s) => (
+                    <option key={s._id} value={s._id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  className="rounded bg-cyan-500 px-4 py-2 font-semibold text-slate-950"
+                  onClick={createRoom}
+                  disabled={busy}
+                >
+                  Create room
+                </button>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <input
+                  className="rounded bg-slate-800 px-3 py-2"
+                  placeholder="Room code"
+                  value={roomCodeInput}
+                  onChange={(e) => setRoomCodeInput(e.target.value)}
+                />
+                <button
+                  className="rounded bg-slate-700 px-4 py-2 font-semibold"
+                  onClick={joinRoom}
+                  disabled={busy}
+                >
+                  Join room
+                </button>
+              </div>
+              {subjects.length === 0 && (
+                <p className="text-xs text-amber-300">
+                  No subjects found. Run{' '}
+                  <code>npm.cmd run seed --workspace @quizarena/backend</code> after MongoDB is
+                  running.
+                </p>
+              )}
             </div>
           )}
           {message && <p className="mt-3 text-sm text-amber-300">{message}</p>}

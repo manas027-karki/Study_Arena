@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Harden Phase 6/8: real subject selection in UI, room/game UX polish, reconnect handling, all-answered early advance, DB-backed integration tests, and end-to-end manual QA.
+Harden Phase 6/8: admin/question management UI, better room config (topic/difficulty/count), reconnect handling, all-answered early advance, DB-backed integration tests, and end-to-end manual QA.

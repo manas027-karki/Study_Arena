@@ -41,6 +41,17 @@ export const api = {
   login: (body: { email: string; password: string }) =>
     request<AuthResponse>('/auth/login', { method: 'POST', body: JSON.stringify(body) }),
   me: (token: string) => request<{ data: { user: AuthUser } }>('/auth/me', {}, token),
+  listSubjects: (token: string) =>
+    request<{
+      data: {
+        subjects: Array<{
+          _id: string;
+          name: string;
+          slug: string;
+          topics: Array<{ _id: string; name: string; slug: string; isActive: boolean }>;
+        }>;
+      };
+    }>('/subjects', {}, token),
   createRoom: (token: string, body: unknown) =>
     request<RoomResponse>('/rooms', { method: 'POST', body: JSON.stringify(body) }, token),
   joinRoom: (token: string, code: string) =>
