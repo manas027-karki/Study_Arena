@@ -2,7 +2,7 @@
 
 QuizArena is a production-oriented, real-time learning platform where students create private rooms, invite friends, select topics, and compete in timed quizzes. It is being developed as a portfolio project with a modular-monolith architecture and separately deployable React and Node.js applications.
 
-> **Current phase:** Phase 1 — project planning and documentation. No frontend, backend, database, or infrastructure implementation exists yet.
+> **Current phase:** Phase 2 — development environment and project setup. The repository contains a frontend/backend foundation, but no authentication, database, quiz, or multiplayer feature implementation yet.
 
 ## What the product will do
 
@@ -43,14 +43,44 @@ QuizArena is a production-oriented, real-time learning platform where students c
 
     QuizArena/
     ├── docs/                 # Phase 1 architecture and planning documents
-    ├── frontend/             # Introduced in Phase 2
-    ├── backend/              # Introduced in Phase 2
+    ├── frontend/             # React + TypeScript + Vite + Tailwind client
+    ├── backend/              # Express + TypeScript API foundation
     ├── docker/               # Introduced in the advanced phase
     └── .github/              # Introduced with CI
 
 ## Getting started
 
-There is intentionally nothing to run in Phase 1. Read the documents in `docs/` before starting Phase 2 so implementation decisions remain consistent with the planned contracts.
+## Local development
+
+### Prerequisites
+
+- Node.js 22.12 through 25.x
+- npm 11 or newer
+
+### Install and run
+
+```bash
+npm install
+npm run dev:backend
+npm run dev:frontend
+```
+
+On PowerShell systems that block npm.ps1, use `npm.cmd` instead of `npm`. The applications run at:
+
+- Client: http://localhost:5173
+- API: http://localhost:4000
+- API health check: http://localhost:4000/api/v1/health
+
+Copy `backend/.env.example` to `backend/.env` only when overriding the safe local defaults. Never commit the resulting file.
+
+### Quality checks
+
+```bash
+npm run check
+npm run build
+```
+
+`check` runs formatting validation, linting, TypeScript checks, and both smoke-test suites. Dependencies have intentionally not been installed or locked in this repository by the setup commit; run `npm install` when registry access is available.
 
 ## Guiding engineering principles
 

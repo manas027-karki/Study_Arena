@@ -40,6 +40,25 @@
 
 Expected status codes: 200 (read/update), 201 (created), 204 (no content), 400 (malformed request), 401 (not authenticated), 403 (not authorized), 404 (not found), 409 (state/conflict), 422 (validation), and 429 (rate limited).
 
+## Service health
+
+### GET /health
+
+**Purpose:** report that the HTTP API process is available. This is an operational endpoint added during Phase 2; it does not check MongoDB or Redis because neither integration exists yet.  
+**Authentication:** none.
+
+**Response — 200**
+
+```json
+{
+  "data": {
+    "status": "ok",
+    "service": "quizarena-api",
+    "timestamp": "2026-12-08T11:00:00.000Z"
+  }
+}
+```
+
 ## Authentication
 
 ### POST /auth/register
