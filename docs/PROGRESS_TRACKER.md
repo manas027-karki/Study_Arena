@@ -34,4 +34,4 @@
 
 ## Next recommended action
 
-Harden Phase 6: handle disconnect/reconnect, host transfer/cancel, all-answered early advance, stronger payload validation, and DB-backed integration tests for room/game flows. Then move to Phase 7/8 (scoring polish + frontend integration).
+Harden Phase 6/8: real subject selection in UI, room/game UX polish, reconnect handling, all-answered early advance, DB-backed integration tests, and end-to-end manual QA.
